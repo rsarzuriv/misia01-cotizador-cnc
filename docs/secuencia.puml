@@ -1,0 +1,22 @@
+@startuml
+title Diagrama de Secuencia - Procesar y Guardar Cotizacion CNC
+
+actor Usuario
+participant "main.py" as Main
+participant "ServicioCotizacion" as Servicio
+participant "TarifaMayorista" as Estrategia
+participant "OrdenCNC" as Orden
+participant "RepositorioMemoria" as Repo
+
+Usuario -> Main : ejecuta cotizacion
+Main -> Orden : OrdenCNC(cliente, material, ancho, largo, minutos)
+Main -> Servicio : procesar_orden(orden)
+Servicio -> Estrategia : calcular(orden)
+Estrategia -> Orden : area_m2()
+Orden --> Estrategia : area
+Estrategia --> Servicio : total_calculado
+Servicio -> Repo : guardar(orden, total_calculado)
+Repo --> Servicio : confirmacion
+Servicio --> Main : total_calculado
+Main --> Usuario : muestra resumen y total en Bs.
+@enduml

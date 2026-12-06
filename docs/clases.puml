@@ -1,0 +1,55 @@
+@startuml
+title Diagrama de Clases - Componente Cotizador CNC (Strategy + Repository)
+
+class OrdenCNC {
+  - _cliente: str
+  - _material: str
+  - _ancho_m: float
+  - _largo_m: float
+  - _minutos_corte: float
+  + area_m2(): float
+  + resumen(): str
+}
+
+interface EstrategiaCotizacion {
+  + calcular(orden: OrdenCNC): float
+}
+
+class TarifaEstandar {
+  + COSTO_M2_BASE: float
+  + COSTO_MINUTO_CNC: float
+  + calcular(orden: OrdenCNC): float
+}
+
+class TarifaMayorista {
+  + COSTO_M2_BASE: float
+  + COSTO_MINUTO_CNC: float
+  + AREA_MINIMA_DESCUENTO: float
+  + FACTOR_DESCUENTO: float
+  + calcular(orden: OrdenCNC): float
+}
+
+interface OrdenRepository {
+  + guardar(orden: OrdenCNC, total: float): void
+  + listar(): list
+}
+
+class RepositorioMemoria {
+  - _registros: list
+  + guardar(orden: OrdenCNC, total: float): void
+  + listar(): list
+}
+
+class ServicioCotizacion {
+  - _estrategia: EstrategiaCotizacion
+  - _repositorio: OrdenRepository
+  + procesar_orden(orden: OrdenCNC): float
+}
+
+EstrategiaCotizacion <|.. TarifaEstandar
+EstrategiaCotizacion <|.. TarifaMayorista
+OrdenRepository <|.. RepositorioMemoria
+ServicioCotizacion --> EstrategiaCotizacion : usa (Strategy)
+ServicioCotizacion --> OrdenRepository : persiste en (Repository)
+ServicioCotizacion ..> OrdenCNC : cotiza
+@enduml
