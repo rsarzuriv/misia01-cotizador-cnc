@@ -7,7 +7,16 @@ En una microempresa de mueblería con router CNC, el cálculo manual de cotizaci
 - **Modelo de proceso:** Modelo Ágil (entregas incrementales cortas con retroalimentación continua).
 - **Metodología:** Scrum adaptado con tablero Kanban para visualizar y limitar el flujo de trabajo.
 
-## Estructura del proyecto
-- `src/cotizador.py`: Lógica de cálculo de cotizaciones según material y tiempo CNC.
-- `src/main.py`: Script principal de prueba.
+## Estructura del proyecto (Unidad 2 — Diseño Orientado a Objetos)
+- `src/orden.py`: Entidad `OrdenCNC` con encapsulamiento y validación de dimensiones y tiempo.
+- `src/estrategias.py`: Patrón **Strategy** (`EstrategiaCotizacion`, `TarifaEstandar`, `TarifaMayorista`).
+- `src/repositorio.py`: Patrón **Repository** (`OrdenRepository`, `RepositorioMemoria`).
+- `src/servicio.py`: Coordinador `ServicioCotizacion` desacoplado mediante abstracciones.
+- `src/main.py`: Script principal de demostración.
+- `docs/`: Glosario de diseño, análisis de recurso complementario, diagramas UML en PlantUML/PNG, justificación de patrones, revisión de olores y registro de uso de IA.
 - `.gitignore`: Exclusiones estándar para proyectos Python.
+
+## Cómo ejecutar el componente
+Desde la carpeta raíz del proyecto, ejecutar:
+```bash
+python src/main.py
